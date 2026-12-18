@@ -12,7 +12,7 @@ It features coin collection; the character eventually reaches a castle, and upon
 * Another bug I encountered is that the UI elements in the corner of the screen sometimes appear on top of coins that are still lying on the ground. I chose to leave this in to demonstrate that I learned to work with the SDL3 library on my own, without relying on AI (though I don't consider AI inherently bad or useless for development).
 # References and resources
 * https://wiki.libsdl.org/SDL3/FrontPage – The SDL3 library
-* https://pixelfrog-assets.itch.io/tiny-swords – Assets used
+* https://pixelfrog-assets.itch.io/tiny-swords – Assets used (the archive that was used - TS_old version_CC0 Licensed)
 # How game Look Like:
 **This is main menu**
 <img width="997" height="653" alt="{410242C0-4334-4BEC-847C-872C75E1F380}" src="https://github.com/user-attachments/assets/fa5afee7-b3af-4ac3-acd2-a7c07d144de1" />
