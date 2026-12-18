@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="Find_Knight_Queast_SDL3/Find_Knight_Queast_SDL3.vcxproj" Id="dedef06a-a269-438f-974f-d2ebf2fbc622" />
+</Solution>
