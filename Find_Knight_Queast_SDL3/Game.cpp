@@ -9,7 +9,7 @@ SDL_AppResult Game::SDL_AppInit()
 {
 	SDL_Init(SDL_INIT_VIDEO);
 	TTF_Init();
-	SDL_CreateWindowAndRenderer("Dragon Queat", 1900, 1200, 0, &window, &render);
+	SDL_CreateWindowAndRenderer("Knight Adventure", 1900, 1200, 0, &window, &render);
 	font = TTF_OpenFont("assets/Fonts/MedievalSharp-Regular.ttf", 64);
 	fontMenu = TTF_OpenFont("assets/Fonts/MedievalSharp-Regular.ttf", 64);
 	fontText = TTF_OpenFont("assets/Fonts/CormorantUnicase-Light.ttf", 64);
@@ -38,7 +38,7 @@ SDL_AppResult Game::SDL_AppInit()
 	goldMine.push_back(new Resourse(render, { 86,  984 }, textureGold, texturePickup));
 	goldMine.push_back(new Resourse(render, { 948,  992 }, textureGold, texturePickup));
 	goldMine.push_back(new Resourse(render, { 1720, 900 }, textureGold, texturePickup));
-	goldMine.push_back(new Resourse(render, { 192,  754 }, textureGold, texturePickup));
+	goldMine.push_back(new Resourse(render, { 195,  785 }, textureGold, texturePickup));
 
 	forest.push_back(new Tree(render, texture, 107, 98));
 	forest.push_back(new Tree(render, texture, 139, 180));
@@ -277,7 +277,7 @@ SDL_AppResult Game::SDL_AppIterate()
 		if (SDL_GetRectIntersectionFloat(&playerDest, &catsleDest, &result_castle)) {
 			std::ofstream file("coins.txt", std::ios::app);
 			if (file.is_open()) {
-				file << "Coins collected: " << characker << "\n";
+				file << "Knight records : " << characker << "\n";
 				file.close();
 			}
 			Play = false;

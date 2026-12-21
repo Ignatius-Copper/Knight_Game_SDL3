@@ -25,7 +25,6 @@ private:
 	SDL_Window* window;
 	SDL_Renderer* render;
 	Player* player;
-	//Resourse * gold;
 	SDL_Texture* texture;
 	SDL_Texture* background_texture;
 	Tree* tree;
