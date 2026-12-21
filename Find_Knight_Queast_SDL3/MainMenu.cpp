@@ -120,7 +120,7 @@ void MainMenu::ButtonText(TTF_Font* font, TTF_Font* fontText)
 	destResult = { 900, 650, 140, 75 };
 	mainColor = { 0,0,0,0 };
 	TTF_SetFontSize(fontText, 50.0f);
-	author = "Ignatius Copper";
+	author = "author: Ignatius Copper";
 	authorSufrase = TTF_RenderText_Solid(fontText, author.c_str(), strlen(author.c_str()), mainColor);
 	authorTexture = SDL_CreateTextureFromSurface(render, authorSufrase);
 	text_author = (float)authorSufrase->w;
@@ -128,10 +128,9 @@ void MainMenu::ButtonText(TTF_Font* font, TTF_Font* fontText)
 	destAuthor = { 1350, 0, text_author, text_author_1 };
 
 	//правила игры
-	Text = R"(Game Rules: "Blind Collection"
-Objective: Collect coins throughout the level and reach the castle to unlock it and escape.
-Collecting Coins: Find and pick up the first coin on the map.
-Invisibility Mode: As soon as you pick up the first coin, all remaining coins will become invisible.)";
+	Text = R"(Game Rules:
+Collect all the coins on the map and return to the castle
+After restarting the game, you can see your last result.)";
 	TTF_SetFontSize(fontText, 34.0f);
 	Text_Sufrase = TTF_RenderText_Blended_Wrapped(fontText, Text.c_str(), 0, mainColor, 500);
 	Rules_Texture_Text = SDL_CreateTextureFromSurface(render, Text_Sufrase);
@@ -143,7 +142,7 @@ Invisibility Mode: As soon as you pick up the first coin, all remaining coins wi
 	{
 		std::ofstream file("coins.txt");
 		if (file.is_open()) {
-			Result_text = "A knight records\n";
+			Result_text = "Knight records: \n";
 			file << Result_text;
 			std::stringstream buffer;
 			file.close();

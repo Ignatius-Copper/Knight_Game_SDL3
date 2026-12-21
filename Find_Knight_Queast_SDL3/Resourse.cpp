@@ -37,9 +37,6 @@ void Resourse::draw()
 bool Resourse::pickupAnimPlay()
 {
 	if (pickuped == true) {
-		if (texture) {
-			SDL_DestroyTexture(texture);
-		}
 		return animationHandler.showAnimationalReverse(animation.spawn, srcPickuped, spriteSize);
 
 

@@ -95,6 +95,9 @@
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <IncludePath>D:\C++\Find_Knight_Queast_SDL3\Find_Knight_Queast_SDL3\SDL3_ttf-3.2.2\include;D:\C++\Find_Knight_Queast_SDL3\Find_Knight_Queast_SDL3\SDL3_image\include;D:\C++\Find_Knight_Queast_SDL3\Find_Knight_Queast_SDL3\SDL3-3.4.8\include;$(IncludePath)</IncludePath>
   </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <IncludePath>D:\C++\Find_Knight_Queast_SDL3\Find_Knight_Queast_SDL3\SDL3_image\include;D:\C++\Find_Knight_Queast_SDL3\Find_Knight_Queast_SDL3\SDL3-3.4.8\include;D:\C++\Find_Knight_Queast_SDL3\Find_Knight_Queast_SDL3\SDL3_ttf-3.2.2\include;$(IncludePath)</IncludePath>
+  </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <ClCompile>
       <WarningLevel>Level3</WarningLevel>
@@ -158,8 +161,10 @@
       <LanguageStandard>stdcpp20</LanguageStandard>
     </ClCompile>
     <Link>
-      <SubSystem>Console</SubSystem>
+      <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>D:\C++\Find_Knight_Queast_SDL3\Find_Knight_Queast_SDL3\SDL3_image\lib\x64;D:\C++\Find_Knight_Queast_SDL3\Find_Knight_Queast_SDL3\SDL3_ttf-3.2.2\lib\x64;D:\C++\Find_Knight_Queast_SDL3\Find_Knight_Queast_SDL3\SDL3-3.4.8\lib\x64;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>SDL3.lib;SDL3_ttf.lib;SDL3_image.lib;SDL3_test.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
     <Manifest>
       <EnableSegmentHeap>true</EnableSegmentHeap>

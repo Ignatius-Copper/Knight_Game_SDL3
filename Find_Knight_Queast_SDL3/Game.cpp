@@ -9,7 +9,7 @@ SDL_AppResult Game::SDL_AppInit()
 {
 	SDL_Init(SDL_INIT_VIDEO);
 	TTF_Init();
-	SDL_CreateWindowAndRenderer("Dragon Queat", 2000, 1300, 0, &window, &render);
+	SDL_CreateWindowAndRenderer("Knight Adventure", 1900, 1200, 0, &window, &render);
 	font = TTF_OpenFont("assets/Fonts/MedievalSharp-Regular.ttf", 64);
 	fontMenu = TTF_OpenFont("assets/Fonts/MedievalSharp-Regular.ttf", 64);
 	fontText = TTF_OpenFont("assets/Fonts/CormorantUnicase-Light.ttf", 64);
@@ -21,114 +21,116 @@ SDL_AppResult Game::SDL_AppInit()
 	mainMenu = new MainMenu(render, "assets/Tiny Swords (Update 010)/UI/Buttons/Button_Blue_3Slides.png", "assets/Tiny Swords (Update 010)/UI/Ribbons/Ribbon_Blue_3Slides.png", "assets/fantasy-castle-and-city-1776848310XuK.jpg", "assets/Tiny Swords (Update 010)/UI/Buttons/Button_Red_3Slides.png", "assets/Tiny Swords (Update 010)/UI/Buttons/Button_Hover_3Slides.png", "assets/Tiny Swords (Update 010)/UI/Banners/Banner_Connection_Up.png", "assets/Tiny Swords (Update 010)/UI/Buttons/Button_Disable_3Slides.png", "assets/Tiny Swords (Update 010)/UI/Banners/Carved_9Slides.png");
 	castle = new Castle(render, "assets/Tiny Swords (Update 010)/Factions/Knights/Buildings/Castle/Castle_Blue.png");
 	mainMenu->ButtonText(fontMenu, fontText);
-	goldMine.push_back(new Resourse(render, { 340,  60 }, textureGold, texturePickup));
-	goldMine.push_back(new Resourse(render, { 600,  60 }, textureGold, texturePickup));
-	goldMine.push_back(new Resourse(render, { 1110, 40 }, textureGold, texturePickup));
-	goldMine.push_back(new Resourse(render, { 1460, 40 }, textureGold, texturePickup));
-	goldMine.push_back(new Resourse(render, { 150,  320 }, textureGold, texturePickup));
-	goldMine.push_back(new Resourse(render, { 480,  450 }, textureGold, texturePickup));
-	goldMine.push_back(new Resourse(render, { 780,  420 }, textureGold, texturePickup));
-	goldMine.push_back(new Resourse(render, { 1070, 520 }, textureGold, texturePickup));
-	goldMine.push_back(new Resourse(render, { 1340, 490 }, textureGold, texturePickup));
-	goldMine.push_back(new Resourse(render, { 1900, 430 }, textureGold, texturePickup));
-	goldMine.push_back(new Resourse(render, { 450,  820 }, textureGold, texturePickup));
-	goldMine.push_back(new Resourse(render, { 770,  880 }, textureGold, texturePickup));
-	goldMine.push_back(new Resourse(render, { 1180, 890 }, textureGold, texturePickup));
-	goldMine.push_back(new Resourse(render, { 1440, 870 }, textureGold, texturePickup));
-	goldMine.push_back(new Resourse(render, { 90,   1200 }, textureGold, texturePickup));
-	goldMine.push_back(new Resourse(render, { 990,  1210 }, textureGold, texturePickup));
-	goldMine.push_back(new Resourse(render, { 1900, 1220 }, textureGold, texturePickup));
-	goldMine.push_back(new Resourse(render, { 200,  920 }, textureGold, texturePickup));
-	forest.push_back(new Tree(render, texture, 112, 120));
-	forest.push_back(new Tree(render, texture, 145, 220));
-	forest.push_back(new Tree(render, texture, 185, 90));
-	forest.push_back(new Tree(render, texture, 230, 215));
-	forest.push_back(new Tree(render, texture, 285, 130));
-	forest.push_back(new Tree(render, texture, 320, 235));
-	forest.push_back(new Tree(render, texture, 390, 115));
-	forest.push_back(new Tree(render, texture, 440, 225));
-	forest.push_back(new Tree(render, texture, 495, 145));
-	forest.push_back(new Tree(render, texture, 560, 240));
-	forest.push_back(new Tree(render, texture, 640, 110));
-	forest.push_back(new Tree(render, texture, 710, 210));
-	forest.push_back(new Tree(render, texture, 790, 130));
-	forest.push_back(new Tree(render, texture, 870, 240));
-	forest.push_back(new Tree(render, texture, 950, 120));
-	forest.push_back(new Tree(render, texture, 1020, 220));
-	forest.push_back(new Tree(render, texture, 1110, 140));
-	forest.push_back(new Tree(render, texture, 1200, 250));
-	forest.push_back(new Tree(render, texture, 1290, 110));
-	forest.push_back(new Tree(render, texture, 1380, 230));
-	forest.push_back(new Tree(render, texture, 1460, 150));
-	forest.push_back(new Tree(render, texture, 1550, 260));
-	forest.push_back(new Tree(render, texture, 1640, 120));
-	forest.push_back(new Tree(render, texture, 1720, 240));
-	forest.push_back(new Tree(render, texture, 1810, 140));
-	forest.push_back(new Tree(render, texture, 1900, 220));
-	forest.push_back(new Tree(render, texture, 340, 310));
-	forest.push_back(new Tree(render, texture, 375, 395));
-	forest.push_back(new Tree(render, texture, 325, 480));
-	forest.push_back(new Tree(render, texture, 360, 560));
-	forest.push_back(new Tree(render, texture, 335, 640));
-	forest.push_back(new Tree(render, texture, 380, 720));
-	forest.push_back(new Tree(render, texture, 510, 385));
-	forest.push_back(new Tree(render, texture, 580, 470));
-	forest.push_back(new Tree(render, texture, 520, 560));
-	forest.push_back(new Tree(render, texture, 600, 650));
-	forest.push_back(new Tree(render, texture, 680, 420));
-	forest.push_back(new Tree(render, texture, 740, 530));
-	forest.push_back(new Tree(render, texture, 695, 640));
-	forest.push_back(new Tree(render, texture, 920, 390));
-	forest.push_back(new Tree(render, texture, 990, 480));
-	forest.push_back(new Tree(render, texture, 940, 590));
-	forest.push_back(new Tree(render, texture, 1010, 690));
-	forest.push_back(new Tree(render, texture, 1140, 410));
-	forest.push_back(new Tree(render, texture, 1210, 520));
-	forest.push_back(new Tree(render, texture, 1150, 630));
-	forest.push_back(new Tree(render, texture, 1230, 720));
-	forest.push_back(new Tree(render, texture, 1360, 380));
-	forest.push_back(new Tree(render, texture, 1440, 490));
-	forest.push_back(new Tree(render, texture, 1380, 600));
-	forest.push_back(new Tree(render, texture, 1470, 710));
-	forest.push_back(new Tree(render, texture, 1620, 400));
-	forest.push_back(new Tree(render, texture, 1690, 510));
-	forest.push_back(new Tree(render, texture, 1630, 620));
-	forest.push_back(new Tree(render, texture, 1780, 450));
-	forest.push_back(new Tree(render, texture, 1850, 560));
-	forest.push_back(new Tree(render, texture, 1790, 680));
-	forest.push_back(new Tree(render, texture, 90, 760));
-	forest.push_back(new Tree(render, texture, 160, 815));
-	forest.push_back(new Tree(render, texture, 230, 750));
-	forest.push_back(new Tree(render, texture, 295, 820));
-	forest.push_back(new Tree(render, texture, 340, 770));
-	forest.push_back(new Tree(render, texture, 105, 890));
-	forest.push_back(new Tree(render, texture, 75, 970));
-	forest.push_back(new Tree(render, texture, 130, 1040));
-	forest.push_back(new Tree(render, texture, 210, 1010));
-	forest.push_back(new Tree(render, texture, 285, 1050));
-	forest.push_back(new Tree(render, texture, 350, 930));
-	forest.push_back(new Tree(render, texture, 390, 1020));
-	forest.push_back(new Tree(render, texture, 520, 810));
-	forest.push_back(new Tree(render, texture, 470, 930));
-	forest.push_back(new Tree(render, texture, 550, 1040));
-	forest.push_back(new Tree(render, texture, 640, 880));
-	forest.push_back(new Tree(render, texture, 710, 990));
-	forest.push_back(new Tree(render, texture, 660, 1110));
-	forest.push_back(new Tree(render, texture, 850, 850));
-	forest.push_back(new Tree(render, texture, 930, 960));
-	forest.push_back(new Tree(render, texture, 880, 1080));
-	forest.push_back(new Tree(render, texture, 1060, 870));
-	forest.push_back(new Tree(render, texture, 1140, 980));
-	forest.push_back(new Tree(render, texture, 1090, 1100));
-	forest.push_back(new Tree(render, texture, 1280, 890));
-	forest.push_back(new Tree(render, texture, 1350, 1010));
-	forest.push_back(new Tree(render, texture, 1420, 1120));
-	forest.push_back(new Tree(render, texture, 1550, 860));
-	forest.push_back(new Tree(render, texture, 1630, 970));
-	forest.push_back(new Tree(render, texture, 1580, 1090));
-	forest.push_back(new Tree(render, texture, 1740, 880));
-	forest.push_back(new Tree(render, texture, 1820, 990));
-	forest.push_back(new Tree(render, texture, 1890, 1110));
+	goldMine.push_back(new Resourse(render, { 326,   49 }, textureGold, texturePickup));
+	goldMine.push_back(new Resourse(render, { 575,   49 }, textureGold, texturePickup));
+	goldMine.push_back(new Resourse(render, { 1063,   33 }, textureGold, texturePickup));
+	goldMine.push_back(new Resourse(render, { 1399,   33 }, textureGold, texturePickup));
+	goldMine.push_back(new Resourse(render, { 144,  262 }, textureGold, texturePickup));
+	goldMine.push_back(new Resourse(render, { 460,  369 }, textureGold, texturePickup));
+	goldMine.push_back(new Resourse(render, { 747,  344 }, textureGold, texturePickup));
+	goldMine.push_back(new Resourse(render, { 1025,  426 }, textureGold, texturePickup));
+	goldMine.push_back(new Resourse(render, { 1284,  402 }, textureGold, texturePickup));
+	goldMine.push_back(new Resourse(render, { 1820,  352 }, textureGold, texturePickup));
+	goldMine.push_back(new Resourse(render, { 431,  672 }, textureGold, texturePickup));
+	goldMine.push_back(new Resourse(render, { 738,  721 }, textureGold, texturePickup));
+	goldMine.push_back(new Resourse(render, { 1130,  730 }, textureGold, texturePickup));
+	goldMine.push_back(new Resourse(render, { 1379,  713 }, textureGold, texturePickup));
+	goldMine.push_back(new Resourse(render, { 86,  984 }, textureGold, texturePickup));
+	goldMine.push_back(new Resourse(render, { 948,  992 }, textureGold, texturePickup));
+	goldMine.push_back(new Resourse(render, { 1720, 900 }, textureGold, texturePickup));
+	goldMine.push_back(new Resourse(render, { 195,  785 }, textureGold, texturePickup));
+
+	forest.push_back(new Tree(render, texture, 107, 98));
+	forest.push_back(new Tree(render, texture, 139, 180));
+	forest.push_back(new Tree(render, texture, 177, 74));
+	forest.push_back(new Tree(render, texture, 220, 176));
+	forest.push_back(new Tree(render, texture, 273, 107));
+	forest.push_back(new Tree(render, texture, 307, 193));
+	forest.push_back(new Tree(render, texture, 374, 94));
+	forest.push_back(new Tree(render, texture, 421, 184));
+	forest.push_back(new Tree(render, texture, 474, 119));
+	forest.push_back(new Tree(render, texture, 536, 197));
+	forest.push_back(new Tree(render, texture, 613, 90));
+	forest.push_back(new Tree(render, texture, 680, 172));
+	forest.push_back(new Tree(render, texture, 757, 107));
+	forest.push_back(new Tree(render, texture, 833, 197));
+	forest.push_back(new Tree(render, texture, 910, 98));
+	forest.push_back(new Tree(render, texture, 977, 180));
+	forest.push_back(new Tree(render, texture, 1063, 115));
+	forest.push_back(new Tree(render, texture, 1149, 205));
+	forest.push_back(new Tree(render, texture, 1236, 90));
+	forest.push_back(new Tree(render, texture, 1322, 189));
+	forest.push_back(new Tree(render, texture, 1399, 123));
+	forest.push_back(new Tree(render, texture, 1485, 213));
+	forest.push_back(new Tree(render, texture, 1571, 98));
+	forest.push_back(new Tree(render, texture, 1648, 197));
+	forest.push_back(new Tree(render, texture, 1734, 115));
+	forest.push_back(new Tree(render, texture, 1720, 180));
+	forest.push_back(new Tree(render, texture, 326, 254));
+	forest.push_back(new Tree(render, texture, 359, 324));
+	forest.push_back(new Tree(render, texture, 311, 393));
+	forest.push_back(new Tree(render, texture, 345, 459));
+	forest.push_back(new Tree(render, texture, 321, 525));
+	forest.push_back(new Tree(render, texture, 364, 590));
+	forest.push_back(new Tree(render, texture, 489, 316));
+	forest.push_back(new Tree(render, texture, 556, 385));
+	forest.push_back(new Tree(render, texture, 498, 459));
+	forest.push_back(new Tree(render, texture, 575, 533));
+	forest.push_back(new Tree(render, texture, 651, 344));
+	forest.push_back(new Tree(render, texture, 709, 434));
+	forest.push_back(new Tree(render, texture, 666, 525));
+	forest.push_back(new Tree(render, texture, 881, 320));
+	forest.push_back(new Tree(render, texture, 948, 393));
+	forest.push_back(new Tree(render, texture, 900, 484));
+	forest.push_back(new Tree(render, texture, 967, 566));
+	forest.push_back(new Tree(render, texture, 1092, 336));
+	forest.push_back(new Tree(render, texture, 1159, 426));
+	forest.push_back(new Tree(render, texture, 1102, 516));
+	forest.push_back(new Tree(render, texture, 1178, 590));
+	forest.push_back(new Tree(render, texture, 1303, 311));
+	forest.push_back(new Tree(render, texture, 1379, 402));
+	forest.push_back(new Tree(render, texture, 1322, 492));
+	forest.push_back(new Tree(render, texture, 1408, 582));
+	forest.push_back(new Tree(render, texture, 1552, 328));
+	forest.push_back(new Tree(render, texture, 1619, 418));
+	forest.push_back(new Tree(render, texture, 1561, 508));
+	forest.push_back(new Tree(render, texture, 1705, 369));
+	forest.push_back(new Tree(render, texture, 1772, 459));
+	forest.push_back(new Tree(render, texture, 1715, 557));
+	forest.push_back(new Tree(render, texture, 86, 623));
+	forest.push_back(new Tree(render, texture, 153, 668));
+	forest.push_back(new Tree(render, texture, 220, 615));
+	forest.push_back(new Tree(render, texture, 283, 672));
+	forest.push_back(new Tree(render, texture, 326, 631));
+	forest.push_back(new Tree(render, texture, 101, 730));
+	forest.push_back(new Tree(render, texture, 72, 795));
+	forest.push_back(new Tree(render, texture, 125, 852));
+	forest.push_back(new Tree(render, texture, 201, 828));
+	forest.push_back(new Tree(render, texture, 273, 861));
+	forest.push_back(new Tree(render, texture, 335, 762));
+	forest.push_back(new Tree(render, texture, 374, 836));
+	forest.push_back(new Tree(render, texture, 498, 664));
+	forest.push_back(new Tree(render, texture, 450, 762));
+	forest.push_back(new Tree(render, texture, 527, 852));
+	forest.push_back(new Tree(render, texture, 613, 721));
+	forest.push_back(new Tree(render, texture, 680, 811));
+	forest.push_back(new Tree(render, texture, 632, 910));
+	forest.push_back(new Tree(render, texture, 814, 697));
+	forest.push_back(new Tree(render, texture, 891, 787));
+	forest.push_back(new Tree(render, texture, 843, 885));
+	forest.push_back(new Tree(render, texture, 1015, 713));
+	forest.push_back(new Tree(render, texture, 1092, 803));
+	forest.push_back(new Tree(render, texture, 1044, 902));
+	forest.push_back(new Tree(render, texture, 1226, 730));
+	forest.push_back(new Tree(render, texture, 1293, 828));
+	forest.push_back(new Tree(render, texture, 1360, 918));
+	forest.push_back(new Tree(render, texture, 1485, 705));
+	forest.push_back(new Tree(render, texture, 1561, 795));
+	forest.push_back(new Tree(render, texture, 1513, 893));
+	forest.push_back(new Tree(render, texture, 1667, 721));
+	forest.push_back(new Tree(render, texture, 1743, 811));
+	forest.push_back(new Tree(render, texture, 1710, 910));
+
 
 	return SDL_AppResult();
 }
@@ -242,23 +244,30 @@ SDL_AppResult Game::SDL_AppIterate()
 	else {
 		SDL_FRect srcRect = { 20, 20, 140.0f, 140.0f };
 		SDL_RenderTextureTiled(render, background_texture, &srcRect, 1.0f, NULL);
-		for (Resourse* gold : goldMine) {
+		for (auto it = goldMine.begin(); it != goldMine.end(); ) {
+			Resourse* gold = *it;
 			gold->update();
 			gold->draw();
+
 			SDL_FRect playerDest = player->getDest();
 			SDL_FRect goldDest = gold->getDest();
 			SDL_FRect getHoverSize = gold->getHoverTextureSize();
 			SDL_FRect result;
+
 			if (SDL_GetRectIntersectionFloat(&playerDest, &goldDest, &result)) {
 				if (result.w >= getHoverSize.w && result.h >= getHoverSize.h) {
 					gold->setPickuped(true);
 				}
 			}
+
 			if (gold->pickupAnimPlay()) {
 				player->addMoney(gold->getMoney());
 				characker += 50;
 				delete gold;
-				gold = nullptr;
+				it = goldMine.erase(it); 
+			}
+			else {
+				++it;
 			}
 		}
 		SDL_FRect playerDest = player->getCollider();
@@ -268,7 +277,7 @@ SDL_AppResult Game::SDL_AppIterate()
 		if (SDL_GetRectIntersectionFloat(&playerDest, &catsleDest, &result_castle)) {
 			std::ofstream file("coins.txt", std::ios::app);
 			if (file.is_open()) {
-				file << "Coins collected: " << characker << "\n";
+				file << "Knight records : " << characker << "\n";
 				file.close();
 			}
 			Play = false;
