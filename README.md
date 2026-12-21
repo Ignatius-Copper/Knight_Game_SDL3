@@ -2,15 +2,14 @@
 This game is written in C++ using the SDL 3 library.
 # About this game:
 It features coin collection; the character eventually reaches a castle, and upon restarting the game, the player can view their high score by clicking the "RESULT" button in main menu.
-# So, what’s the challenge?
-* When the first coin is collected, the game hides all other coins; they remain invisible until the player moves into their hitbox, triggering the item-pickup animation.
+# So, what’s the challenge? 
 * Additionally, trees act as obstacles that the player must navigate around.
 * Once the player reaches the castle, the game ends.
 * I also added a menu accessible via the ESC key, allowing the player to pause the game—with the current state preserved—and resume later by clicking "Play."
-# Bugs and flaws I intentionally left in the game
-* Regarding the coins disappearing: this wasn't part of the original design.**It happens because collecting the first coin causes the game to remove the textures from all other rendered coins. To fix this, one would need to store the coins in a list rather than declaring them individually, and then remove the class object itself instead of just the texture**. I decided to keep this bug because it makes the gameplay more interesting when the coins are hidden.
-* Another bug I encountered is that the UI elements in the corner of the screen sometimes appear on top of coins that are still lying on the ground. I chose to leave this in to demonstrate that I learned to work with the SDL3 library on my own, without relying on AI (though I don't consider AI inherently bad or useless for development).
-# References and resources
+# Bugs and flaws I fixed in the game
+* Regarding the disappearance of coins: this was not intended. The issue occurred because, upon collecting the first coin, the game would remove the coin's texture; since all other coins were linked as a single object, they would also vanish. This triggered a memory access error. Surprisingly, this issue did not appear during debugging in Visual Studio—it only surfaced in the game's release version.
+* Another bug I encountered involved UI elements in the corner of the screen sometimes appearing on top of coins that were supposedly invisible while lying on the ground. Once I fixed the issue mentioned above, this bug also disappeared.
+# References and resources 
 * https://wiki.libsdl.org/SDL3/FrontPage – The SDL3 library
 * https://pixelfrog-assets.itch.io/tiny-swords – Assets used (the archive that was used - TS_old version_CC0 Licensed)
 # How game Look Like:
